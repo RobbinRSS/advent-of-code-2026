@@ -12,6 +12,7 @@ public class Main {
         HashMap<Integer, Integer> contraptions = new HashMap<Integer, Integer>();
         ArrayList<Integer> commonIds = new ArrayList<Integer>();
         int result = 1;
+        int resultLeast = 1;
 
         // read input.txt file
         List<Integer> ids = Files.readAllLines(Path.of("input.txt"))
@@ -37,5 +38,18 @@ public class Main {
 
         System.out.println(result);
 
+
+        // part 2
+
+        List<Integer> leastCommonIds= sortedIds.subList(
+        sortedIds.size() - 3,
+        sortedIds.size()
+        ).stream()
+        .map(Map.Entry::getKey)
+        .toList();
+
+        for(int id : leastCommonIds) { resultLeast *= id; }
+
+        System.out.println(resultLeast);
     }
 }
